@@ -1,0 +1,31 @@
+# Linux console over USB-Serial/JTAG (USJ, GPIO33/34)
+#
+# This fragment is appended to the ESP32-S31 kernel defconfig by Buildroot
+# (BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES).
+#
+# NOTE:
+#   CONFIG_SERIAL_ESP32_ACM is currently still gated on XTENSA_PLATFORM_ESP32
+#   in drivers/tty/serial/Kconfig. Until that dependency is relaxed for
+#   ARCH_ESPRESSIF, Kconfig will drop this option with an "unmet direct
+#   dependencies" warning. The option is kept here so the fragment is ready
+#   once the driver/Kconfig patch lands.
+#
+#   CONFIG_CMDLINE_FORCE makes the kernel ignore the command line passed by
+#   U-Boot, so the console and rootfs options below are authoritative.
+#   Update this string if you switch from cramfs-in-flash to an SD-card rootfs.
+
+CONFIG_SERIAL_ESP32_ACM=y
+CONFIG_SERIAL_ESP32=y
+CONFIG_SERIAL_EARLYCON=y
+
+# Console naming assumes:
+#   aliases { serial0 = &usb_jtag_serial; serial1 = &uart0; };
+# i.e. USJ is ttyGS0 and UART0 is ttyS1.
+#
+# console=ttyS0 is kept first as a transitional fallback: the current
+# esp32s31.dts still has serial0 = &uart0, so ttyS0 is the only valid
+# console until the USJ node and aliases are added. Once the DTS change
+# is in place, ttyS1 and ttyGS0 also exist and the last console becomes
+# /dev/console.
+CONFIG_CMDLINE="earlycon=esp32s3acm,mmio32,0x20391000 console=ttyS0 console=ttyS1 console=ttyGS0 root=mtd:rootfs rootfstype=cramfs ro swiotlb=128"
+CONFIG_CMDLINE_FORCE=y
