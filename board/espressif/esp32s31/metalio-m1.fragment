@@ -1,0 +1,15 @@
+# Metalio E-Ink4-Plus: M1 board bring-up (board DTS + I2C/GPIO)
+#
+# Appended to the ESP32-S31 kernel defconfig by Buildroot
+# (BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES).
+#
+# CONFIG_GPIO_PCA953X drives the TCA9555 I/O expander described in
+# metalio-e-ink4-plus.dts. CONFIG_I2C_CHARDEV and CONFIG_GPIO_CDEV provide
+# the i2cdetect/gpioinfo user-space interfaces used to validate M1, and
+# CONFIG_DEVMEM is needed later for the user-space EPD bring-up (M3).
+
+CONFIG_DEBUG_FS=y
+CONFIG_GPIO_PCA953X=y
+CONFIG_I2C_CHARDEV=y
+CONFIG_GPIO_CDEV=y
+CONFIG_DEVMEM=y
