@@ -7,6 +7,10 @@
 # metalio-e-ink4-plus.dts. CONFIG_I2C_CHARDEV and CONFIG_GPIO_CDEV provide
 # the i2cdetect/gpioinfo user-space interfaces used to validate M1, and
 # CONFIG_DEVMEM is needed later for the user-space EPD bring-up (M3).
+#
+# CONFIG_SAMPLE_CHARDEV builds the character device sample from
+# samples/chardev/ into the kernel, so /dev/chardev exists after boot
+# (devtmpfs creates the node; no mdev/udev rule is needed).
 
 CONFIG_DEBUG_FS=y
 CONFIG_GPIO_PCA953X=y
@@ -14,3 +18,5 @@ CONFIG_I2C_CHARDEV=y
 CONFIG_GPIO_CDEV=y
 CONFIG_DEVMEM=y
 CONFIG_MODULES=y
+CONFIG_SAMPLES=y
+CONFIG_SAMPLE_CHARDEV=y
